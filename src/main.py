@@ -1,5 +1,5 @@
 import pandas as pd
-from sklearn.model_selection import train_test_split
+from sklearn.model_selection import train_test_split, StratifiedKFold, cross_validate
 from sklearn.preprocessing import StandardScaler
 from sklearn.impute import SimpleImputer
 from sklearn.compose import ColumnTransformer
@@ -389,27 +389,21 @@ def main():
         best_importances.nlargest(25, "Permutation Importance")["Feature"].tolist()
     )
     feature_indices = [index for index, feature in enumerate(feature_names) if feature in best_features]
-    
-    X_train_with_best = X_train[:, feature_indices]
-    X_validation_with_best = X_validation[:, feature_indices]
-    X_test_with_best = X_test[:, feature_indices]
 
-    # replace with what you want to test
-    best_model_with_feature_drop = svm_classifier(X_train_with_best, y_train, kernel="linear", C=0.1)
+    # replace with the (untrained) model you want to test
+    drop_name = "SVM (linear, C=0.1)"
+    drop_model = SVC(kernel="linear", C=0.1, random_state=SEED)
 
-    # Validation with feature drop
-    accuracy, confusion, report = evaluate_model(best_model_with_feature_drop, X_validation_with_best, y_validation)
-    y_pred = model.predict(X_validation)
-    print("\n")
-    print(f"{name} Validation Accuracy: {accuracy}")
-    print(f"Confusion Matrix:\n{confusion}")
-    print(f"Classification Report:\n{report}")
-
-    # Test with feature drop
-    accuracy, confusion, report = evaluate_model(best_model_with_feature_drop, X_test_with_best, y_test)
-    print(f"{best_name} Test Accuracy: {accuracy}")
-    print(f"Confusion Matrix:\n{confusion}")
-    print(f"Classification Report:\n{report}")
+    # The top features were picked using the validation set, so scoring the reduced model there would flatter it.
+    # Instead, all features vs the top ones are compared with 5-fold cross-validation on the training rows.
+    # The test set stays reserved for the final model in Step 8.
+    cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
+    print()
+    for label, columns in [(f"all {len(feature_names)} features", slice(None)),
+                           (f"top {len(feature_indices)} features", feature_indices)]:
+        scores = cross_validate(drop_model, X_train[:, columns], y_train, cv=cv, scoring=["accuracy", "f1_macro"])
+        print(f"{drop_name}, {label}: CV accuracy {scores['test_accuracy'].mean():.4f}, "
+              f"CV macro F1 {scores['test_f1_macro'].mean():.4f}")
 
 if __name__ == "__main__":
     main()
