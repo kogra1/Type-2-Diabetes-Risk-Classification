@@ -349,61 +349,61 @@ FFNN (100, relu)              bin__WHQ070               -0.011436        0.00654
 
 Feature importance: Hard voting ensemble
                Model                  Feature  Permutation Importance  Std PermImport  Built-In FI  AVG Absolute Coeff
-Hard voting ensemble            num__RIDAGEYR                0.057607        0.008238          NaN                 NaN
-Hard voting ensemble              num__WHD050                0.020128        0.008476          NaN                 NaN
-Hard voting ensemble               num__LBXTC                0.017660        0.005226          NaN                 NaN
-Hard voting ensemble  num__waist_height_ratio                0.016057        0.009166          NaN                 NaN
-Hard voting ensemble              num__LBXRDW                0.015776        0.007053          NaN                 NaN
-Hard voting ensemble          num__pulse_mean                0.015622        0.004418          NaN                 NaN
-Hard voting ensemble              bin__BPQ080                0.014979        0.007284          NaN                 NaN
-Hard voting ensemble               num__BMXHT                0.013690        0.005737          NaN                 NaN
-Hard voting ensemble            num__LBXMCVSI                0.011500        0.006427          NaN                 NaN
-Hard voting ensemble               num__BMXWT                0.011324        0.004069          NaN                 NaN
-Hard voting ensemble              num__HUQ010                0.007315        0.004542          NaN                 NaN
-Hard voting ensemble            num__DR1TFIBE                0.005473        0.002512          NaN                 NaN
-Hard voting ensemble              num__PAD680                0.005335        0.004211          NaN                 NaN
-Hard voting ensemble            bin__DMDBORN4                0.004396        0.002082          NaN                 NaN
-Hard voting ensemble    num__alcohol_per_week                0.004349        0.006294          NaN                 NaN
-Hard voting ensemble              num__BMXHIP                0.003643        0.004028          NaN                 NaN
-Hard voting ensemble            num__LBXWBCSI                0.003124        0.005349          NaN                 NaN
-Hard voting ensemble            num__LBXPLTSI                0.003090        0.002167          NaN                 NaN
-Hard voting ensemble          bin__race_black                0.003052        0.002193          NaN                 NaN
-Hard voting ensemble              bin__WHQ070                0.002851        0.001058          NaN                 NaN
-Hard voting ensemble                num__phq9                0.002766        0.002781          NaN                 NaN
-Hard voting ensemble             bin__MCQ160A                0.002702        0.003015          NaN                 NaN
-Hard voting ensemble              num__LBDHDD                0.002540        0.007234          NaN                 NaN
-Hard voting ensemble          bin__race_white                0.002508        0.006023          NaN                 NaN
-Hard voting ensemble              num__SLD013                0.002210        0.004812          NaN                 NaN
-Hard voting ensemble            num__DR1TSFAT                0.002157        0.003162          NaN                 NaN
-Hard voting ensemble            num__DR1TTFAT                0.001580        0.006496          NaN                 NaN
-Hard voting ensemble              bin__ALQ111                0.001088        0.001065          NaN                 NaN
-Hard voting ensemble             bin__MCQ160L                0.001036        0.001613          NaN                 NaN
-Hard voting ensemble            num__DR1TSUGR                0.000938        0.002306          NaN                 NaN
-Hard voting ensemble            num__sbp_mean                0.000680        0.005848          NaN                 NaN
-Hard voting ensemble              num__SLD012                0.000653        0.003242          NaN                 NaN
-Hard voting ensemble            num__INDFMPIR                0.000530        0.002669          NaN                 NaN
-Hard voting ensemble             num__BMXARMC                0.000466        0.003668          NaN                 NaN
-Hard voting ensemble          bin__race_asian                0.000280        0.000628          NaN                 NaN
-Hard voting ensemble          bin__race_other                0.000241        0.000782          NaN                 NaN
-Hard voting ensemble            bin__RIAGENDR                0.000181        0.001860          NaN                 NaN
-Hard voting ensemble              num__LBXHGB                0.000149        0.002730          NaN                 NaN
-Hard voting ensemble bin__race_other_hispanic                0.000010        0.001829          NaN                 NaN
-Hard voting ensemble              num__BMXLEG               -0.000014        0.002816          NaN                 NaN
-Hard voting ensemble             bin__MCQ160M               -0.000089        0.001301          NaN                 NaN
-Hard voting ensemble            num__dbp_mean               -0.000172        0.008712          NaN                 NaN
-Hard voting ensemble              bin__KIQ022               -0.000191        0.002368          NaN                 NaN
-Hard voting ensemble      bin__cardio_history               -0.000371        0.002818          NaN                 NaN
-Hard voting ensemble            num__LBXNEPCT               -0.000857        0.003644          NaN                 NaN
-Hard voting ensemble      num__smoking_status               -0.000938        0.001821          NaN                 NaN
-Hard voting ensemble            num__DR1TCARB               -0.001171        0.002950          NaN                 NaN
-Hard voting ensemble              bin__BPQ020               -0.001248        0.006865          NaN                 NaN
-Hard voting ensemble        bin__race_mexican               -0.001386        0.002363          NaN                 NaN
-Hard voting ensemble      num__equivalent_min               -0.001513        0.003542          NaN                 NaN
-Hard voting ensemble              num__BMXBMI               -0.001578        0.006588          NaN                 NaN
-Hard voting ensemble            num__DR1TKCAL               -0.002057        0.005673          NaN                 NaN
-Hard voting ensemble              num__KIQ481               -0.003312        0.001697          NaN                 NaN
-Hard voting ensemble            num__DMDEDUC2               -0.003415        0.004954          NaN                 NaN
-Hard voting ensemble            num__LBXHSCRP               -0.003554        0.002957          NaN                 NaN
+Hard voting ensemble            num__RIDAGEYR                0.043105        0.011147          NaN                 NaN
+Hard voting ensemble  num__waist_height_ratio                0.021889        0.011029          NaN                 NaN
+Hard voting ensemble          num__pulse_mean                0.013238        0.006983          NaN                 NaN
+Hard voting ensemble              num__WHD050                0.010359        0.010188          NaN                 NaN
+Hard voting ensemble    num__alcohol_per_week                0.010116        0.005407          NaN                 NaN
+Hard voting ensemble               num__BMXHT                0.007437        0.009556          NaN                 NaN
+Hard voting ensemble              bin__BPQ080                0.006931        0.006258          NaN                 NaN
+Hard voting ensemble            num__LBXPLTSI                0.005779        0.004486          NaN                 NaN
+Hard voting ensemble               num__LBXTC                0.005611        0.008367          NaN                 NaN
+Hard voting ensemble              bin__KIQ022                0.004443        0.002075          NaN                 NaN
+Hard voting ensemble            num__sbp_mean                0.003391        0.005821          NaN                 NaN
+Hard voting ensemble            num__DR1TSFAT                0.002557        0.003299          NaN                 NaN
+Hard voting ensemble              num__BMXHIP                0.002483        0.005800          NaN                 NaN
+Hard voting ensemble            num__INDFMPIR                0.002239        0.004418          NaN                 NaN
+Hard voting ensemble              num__LBXRDW                0.001544        0.005604          NaN                 NaN
+Hard voting ensemble            num__LBXMCVSI                0.001442        0.008323          NaN                 NaN
+Hard voting ensemble          bin__race_black                0.001411        0.002528          NaN                 NaN
+Hard voting ensemble             bin__MCQ160L                0.001125        0.001838          NaN                 NaN
+Hard voting ensemble              bin__BPQ020                0.001098        0.011516          NaN                 NaN
+Hard voting ensemble                num__phq9                0.000824        0.004471          NaN                 NaN
+Hard voting ensemble      num__equivalent_min                0.000724        0.004588          NaN                 NaN
+Hard voting ensemble        bin__race_mexican                0.000374        0.001788          NaN                 NaN
+Hard voting ensemble               num__BMXWT                0.000283        0.005991          NaN                 NaN
+Hard voting ensemble              bin__ALQ111                0.000106        0.001630          NaN                 NaN
+Hard voting ensemble              bin__WHQ070                0.000059        0.001547          NaN                 NaN
+Hard voting ensemble            num__DR1TFIBE               -0.000177        0.002867          NaN                 NaN
+Hard voting ensemble          bin__race_other               -0.000191        0.001114          NaN                 NaN
+Hard voting ensemble             bin__MCQ160M               -0.000389        0.001507          NaN                 NaN
+Hard voting ensemble              num__BMXLEG               -0.000628        0.005988          NaN                 NaN
+Hard voting ensemble            num__DR1TTFAT               -0.000816        0.002978          NaN                 NaN
+Hard voting ensemble              num__BMXBMI               -0.000876        0.008160          NaN                 NaN
+Hard voting ensemble          bin__race_asian               -0.000907        0.001994          NaN                 NaN
+Hard voting ensemble              num__HUQ010               -0.001434        0.006579          NaN                 NaN
+Hard voting ensemble             bin__MCQ160A               -0.001615        0.003128          NaN                 NaN
+Hard voting ensemble              num__LBXHGB               -0.001622        0.002608          NaN                 NaN
+Hard voting ensemble              num__KIQ481               -0.001732        0.003494          NaN                 NaN
+Hard voting ensemble      bin__cardio_history               -0.001935        0.003848          NaN                 NaN
+Hard voting ensemble              num__LBDHDD               -0.003360        0.009150          NaN                 NaN
+Hard voting ensemble            num__DR1TSUGR               -0.003459        0.005303          NaN                 NaN
+Hard voting ensemble            num__DR1TCARB               -0.003750        0.005347          NaN                 NaN
+Hard voting ensemble            bin__RIAGENDR               -0.003779        0.001763          NaN                 NaN
+Hard voting ensemble            num__dbp_mean               -0.004350        0.008831          NaN                 NaN
+Hard voting ensemble              num__SLD013               -0.005235        0.002515          NaN                 NaN
+Hard voting ensemble            num__DR1TKCAL               -0.005491        0.003754          NaN                 NaN
+Hard voting ensemble      num__smoking_status               -0.006237        0.002514          NaN                 NaN
+Hard voting ensemble          bin__race_white               -0.006358        0.006502          NaN                 NaN
+Hard voting ensemble              num__PAD680               -0.006404        0.003687          NaN                 NaN
+Hard voting ensemble             num__BMXARMC               -0.006518        0.005748          NaN                 NaN
+Hard voting ensemble            num__LBXNEPCT               -0.006642        0.005868          NaN                 NaN
+Hard voting ensemble            bin__DMDBORN4               -0.006741        0.004318          NaN                 NaN
+Hard voting ensemble              num__SLD012               -0.007396        0.002135          NaN                 NaN
+Hard voting ensemble            num__LBXWBCSI               -0.008723        0.005614          NaN                 NaN
+Hard voting ensemble bin__race_other_hispanic               -0.009198        0.001935          NaN                 NaN
+Hard voting ensemble            num__LBXHSCRP               -0.010933        0.003692          NaN                 NaN
+Hard voting ensemble            num__DMDEDUC2               -0.013207        0.007811          NaN                 NaN
 
 Feature importance: KNN (k=3)
     Model                  Feature  Permutation Importance  Std PermImport  Built-In FI  AVG Absolute Coeff
@@ -1393,177 +1393,177 @@ SVM (rbf, C=10)             bin__MCQ160A               -0.008962        0.002833
 
 Feature importance: Soft voting ensemble
                Model                  Feature  Permutation Importance  Std PermImport  Built-In FI  AVG Absolute Coeff
-Soft voting ensemble            num__RIDAGEYR                0.066856        0.008367          NaN                 NaN
-Soft voting ensemble              num__WHD050                0.027140        0.006116          NaN                 NaN
-Soft voting ensemble  num__waist_height_ratio                0.020087        0.005373          NaN                 NaN
-Soft voting ensemble              num__LBXRDW                0.019151        0.006820          NaN                 NaN
-Soft voting ensemble              num__BMXHIP                0.018851        0.005226          NaN                 NaN
-Soft voting ensemble          num__pulse_mean                0.018481        0.006604          NaN                 NaN
-Soft voting ensemble            num__LBXMCVSI                0.018173        0.006485          NaN                 NaN
-Soft voting ensemble               num__BMXHT                0.017393        0.006842          NaN                 NaN
-Soft voting ensemble               num__BMXWT                0.016333        0.004628          NaN                 NaN
-Soft voting ensemble               num__LBXTC                0.015966        0.008150          NaN                 NaN
-Soft voting ensemble              bin__BPQ080                0.015180        0.009388          NaN                 NaN
-Soft voting ensemble            num__LBXPLTSI                0.011854        0.005403          NaN                 NaN
-Soft voting ensemble            num__dbp_mean                0.011172        0.006426          NaN                 NaN
-Soft voting ensemble              num__LBDHDD                0.010598        0.006674          NaN                 NaN
-Soft voting ensemble            num__LBXNEPCT                0.010310        0.004990          NaN                 NaN
-Soft voting ensemble            num__sbp_mean                0.008854        0.007232          NaN                 NaN
-Soft voting ensemble              num__HUQ010                0.008697        0.006300          NaN                 NaN
-Soft voting ensemble              num__BMXBMI                0.008643        0.006632          NaN                 NaN
-Soft voting ensemble          bin__race_black                0.007660        0.002939          NaN                 NaN
-Soft voting ensemble            num__LBXHSCRP                0.007012        0.002641          NaN                 NaN
-Soft voting ensemble          bin__race_white                0.006469        0.005876          NaN                 NaN
-Soft voting ensemble            num__DR1TSUGR                0.005875        0.003657          NaN                 NaN
-Soft voting ensemble            num__LBXWBCSI                0.005766        0.005791          NaN                 NaN
-Soft voting ensemble            num__DMDEDUC2                0.005521        0.004139          NaN                 NaN
-Soft voting ensemble              num__SLD012                0.005488        0.002767          NaN                 NaN
-Soft voting ensemble            num__DR1TSFAT                0.005428        0.004227          NaN                 NaN
-Soft voting ensemble             num__BMXARMC                0.005384        0.003667          NaN                 NaN
-Soft voting ensemble            num__DR1TTFAT                0.005384        0.005930          NaN                 NaN
-Soft voting ensemble                num__phq9                0.004547        0.002498          NaN                 NaN
-Soft voting ensemble    num__alcohol_per_week                0.004541        0.003918          NaN                 NaN
-Soft voting ensemble              num__SLD013                0.004518        0.003292          NaN                 NaN
-Soft voting ensemble            bin__DMDBORN4                0.004488        0.002725          NaN                 NaN
-Soft voting ensemble            num__DR1TCARB                0.004013        0.005081          NaN                 NaN
-Soft voting ensemble            num__DR1TKCAL                0.003614        0.003718          NaN                 NaN
-Soft voting ensemble          bin__race_asian                0.003261        0.001897          NaN                 NaN
-Soft voting ensemble              num__KIQ481                0.003154        0.003222          NaN                 NaN
-Soft voting ensemble              num__LBXHGB                0.002838        0.002614          NaN                 NaN
-Soft voting ensemble      num__smoking_status                0.002712        0.003216          NaN                 NaN
-Soft voting ensemble             bin__MCQ160A                0.002576        0.002437          NaN                 NaN
-Soft voting ensemble            bin__RIAGENDR                0.002362        0.001539          NaN                 NaN
-Soft voting ensemble              bin__ALQ111                0.002122        0.001527          NaN                 NaN
-Soft voting ensemble            num__INDFMPIR                0.001680        0.002199          NaN                 NaN
-Soft voting ensemble      num__equivalent_min                0.001338        0.002789          NaN                 NaN
-Soft voting ensemble              num__BMXLEG                0.001286        0.005505          NaN                 NaN
-Soft voting ensemble            num__DR1TFIBE                0.001085        0.002807          NaN                 NaN
-Soft voting ensemble             bin__MCQ160L                0.000895        0.001864          NaN                 NaN
-Soft voting ensemble          bin__race_other                0.000560        0.001282          NaN                 NaN
-Soft voting ensemble              bin__BPQ020                0.000530        0.004584          NaN                 NaN
-Soft voting ensemble              bin__WHQ070                0.000284        0.001450          NaN                 NaN
-Soft voting ensemble        bin__race_mexican               -0.000573        0.002116          NaN                 NaN
-Soft voting ensemble bin__race_other_hispanic               -0.000897        0.001824          NaN                 NaN
-Soft voting ensemble              bin__KIQ022               -0.000935        0.002455          NaN                 NaN
-Soft voting ensemble      bin__cardio_history               -0.001025        0.002590          NaN                 NaN
-Soft voting ensemble              num__PAD680               -0.002373        0.006760          NaN                 NaN
-Soft voting ensemble             bin__MCQ160M               -0.003103        0.001308          NaN                 NaN
+Soft voting ensemble            num__RIDAGEYR                0.057999        0.009120          NaN                 NaN
+Soft voting ensemble  num__waist_height_ratio                0.023533        0.010354          NaN                 NaN
+Soft voting ensemble              num__WHD050                0.022101        0.009608          NaN                 NaN
+Soft voting ensemble               num__BMXHT                0.021281        0.009416          NaN                 NaN
+Soft voting ensemble              num__BMXHIP                0.016942        0.004069          NaN                 NaN
+Soft voting ensemble          num__pulse_mean                0.016192        0.005627          NaN                 NaN
+Soft voting ensemble              bin__BPQ080                0.015778        0.008343          NaN                 NaN
+Soft voting ensemble               num__BMXWT                0.015576        0.005707          NaN                 NaN
+Soft voting ensemble            num__LBXMCVSI                0.011991        0.008277          NaN                 NaN
+Soft voting ensemble            num__sbp_mean                0.009815        0.006867          NaN                 NaN
+Soft voting ensemble              num__LBXRDW                0.008803        0.005244          NaN                 NaN
+Soft voting ensemble              num__HUQ010                0.008626        0.009987          NaN                 NaN
+Soft voting ensemble              num__BMXBMI                0.007719        0.009255          NaN                 NaN
+Soft voting ensemble               num__LBXTC                0.006932        0.011542          NaN                 NaN
+Soft voting ensemble            num__dbp_mean                0.005783        0.004715          NaN                 NaN
+Soft voting ensemble            num__DR1TCARB                0.005464        0.002724          NaN                 NaN
+Soft voting ensemble            num__DR1TKCAL                0.005231        0.005657          NaN                 NaN
+Soft voting ensemble      bin__cardio_history                0.005074        0.002026          NaN                 NaN
+Soft voting ensemble              num__SLD013                0.004657        0.003741          NaN                 NaN
+Soft voting ensemble          bin__race_black                0.004293        0.002710          NaN                 NaN
+Soft voting ensemble            num__LBXPLTSI                0.002540        0.004789          NaN                 NaN
+Soft voting ensemble             bin__MCQ160M                0.001843        0.001906          NaN                 NaN
+Soft voting ensemble          bin__race_other                0.001390        0.001105          NaN                 NaN
+Soft voting ensemble             bin__MCQ160L                0.001064        0.002534          NaN                 NaN
+Soft voting ensemble          bin__race_asian                0.000973        0.001535          NaN                 NaN
+Soft voting ensemble                num__phq9                0.000914        0.004336          NaN                 NaN
+Soft voting ensemble              bin__KIQ022                0.000581        0.002357          NaN                 NaN
+Soft voting ensemble              num__LBXHGB                0.000521        0.002423          NaN                 NaN
+Soft voting ensemble            num__LBXWBCSI                0.000487        0.006208          NaN                 NaN
+Soft voting ensemble            num__DR1TTFAT                0.000175        0.004483          NaN                 NaN
+Soft voting ensemble            bin__RIAGENDR               -0.000565        0.002339          NaN                 NaN
+Soft voting ensemble             bin__MCQ160A               -0.000742        0.001888          NaN                 NaN
+Soft voting ensemble              bin__BPQ020               -0.001153        0.007843          NaN                 NaN
+Soft voting ensemble              bin__ALQ111               -0.001294        0.002641          NaN                 NaN
+Soft voting ensemble bin__race_other_hispanic               -0.001448        0.001871          NaN                 NaN
+Soft voting ensemble            num__DMDEDUC2               -0.001522        0.004335          NaN                 NaN
+Soft voting ensemble              num__LBDHDD               -0.001931        0.006583          NaN                 NaN
+Soft voting ensemble              num__KIQ481               -0.002041        0.002926          NaN                 NaN
+Soft voting ensemble            num__DR1TSUGR               -0.002174        0.004633          NaN                 NaN
+Soft voting ensemble              num__BMXLEG               -0.002181        0.004894          NaN                 NaN
+Soft voting ensemble              bin__WHQ070               -0.002475        0.001223          NaN                 NaN
+Soft voting ensemble            num__DR1TSFAT               -0.002643        0.002161          NaN                 NaN
+Soft voting ensemble      num__smoking_status               -0.002787        0.002520          NaN                 NaN
+Soft voting ensemble      num__equivalent_min               -0.003078        0.002526          NaN                 NaN
+Soft voting ensemble            num__INDFMPIR               -0.003255        0.001688          NaN                 NaN
+Soft voting ensemble            bin__DMDBORN4               -0.003643        0.003338          NaN                 NaN
+Soft voting ensemble          bin__race_white               -0.003735        0.006184          NaN                 NaN
+Soft voting ensemble              num__PAD680               -0.003917        0.005285          NaN                 NaN
+Soft voting ensemble        bin__race_mexican               -0.004728        0.002828          NaN                 NaN
+Soft voting ensemble            num__LBXHSCRP               -0.004826        0.004947          NaN                 NaN
+Soft voting ensemble              num__SLD012               -0.005663        0.004375          NaN                 NaN
+Soft voting ensemble             num__BMXARMC               -0.005810        0.003080          NaN                 NaN
+Soft voting ensemble            num__LBXNEPCT               -0.005957        0.004333          NaN                 NaN
+Soft voting ensemble    num__alcohol_per_week               -0.006212        0.004059          NaN                 NaN
+Soft voting ensemble            num__DR1TFIBE               -0.007550        0.003136          NaN                 NaN
 
 Feature importance: Soft voting ensemble network
                        Model                  Feature  Permutation Importance  Std PermImport  Built-In FI  AVG Absolute Coeff
-Soft voting ensemble network            num__RIDAGEYR                0.062868        0.007788          NaN                 NaN
-Soft voting ensemble network              num__WHD050                0.024122        0.011304          NaN                 NaN
-Soft voting ensemble network              num__LBXRDW                0.018232        0.005728          NaN                 NaN
-Soft voting ensemble network  num__waist_height_ratio                0.017986        0.006508          NaN                 NaN
-Soft voting ensemble network              bin__BPQ080                0.017498        0.007530          NaN                 NaN
-Soft voting ensemble network          num__pulse_mean                0.016247        0.006089          NaN                 NaN
-Soft voting ensemble network            num__LBXMCVSI                0.016001        0.007058          NaN                 NaN
-Soft voting ensemble network              num__BMXHIP                0.015702        0.005512          NaN                 NaN
-Soft voting ensemble network            num__dbp_mean                0.014889        0.007484          NaN                 NaN
-Soft voting ensemble network               num__LBXTC                0.013330        0.006926          NaN                 NaN
-Soft voting ensemble network               num__BMXHT                0.011581        0.006669          NaN                 NaN
-Soft voting ensemble network              num__HUQ010                0.009735        0.006284          NaN                 NaN
-Soft voting ensemble network               num__BMXWT                0.007746        0.003637          NaN                 NaN
-Soft voting ensemble network                num__phq9                0.006422        0.004720          NaN                 NaN
-Soft voting ensemble network            num__sbp_mean                0.005714        0.005591          NaN                 NaN
-Soft voting ensemble network            num__DMDEDUC2                0.005200        0.005597          NaN                 NaN
-Soft voting ensemble network              num__BMXBMI                0.004162        0.007573          NaN                 NaN
-Soft voting ensemble network          bin__race_asian                0.004039        0.001343          NaN                 NaN
-Soft voting ensemble network              num__SLD013                0.003948        0.003940          NaN                 NaN
-Soft voting ensemble network              num__LBDHDD                0.003070        0.004443          NaN                 NaN
-Soft voting ensemble network            bin__RIAGENDR                0.002853        0.001296          NaN                 NaN
-Soft voting ensemble network             bin__MCQ160L                0.002745        0.001479          NaN                 NaN
-Soft voting ensemble network            num__LBXWBCSI                0.002502        0.004139          NaN                 NaN
-Soft voting ensemble network              bin__BPQ020                0.002282        0.003180          NaN                 NaN
-Soft voting ensemble network bin__race_other_hispanic                0.001652        0.002271          NaN                 NaN
-Soft voting ensemble network          bin__race_white                0.001583        0.003597          NaN                 NaN
-Soft voting ensemble network              bin__ALQ111                0.001572        0.001679          NaN                 NaN
-Soft voting ensemble network          bin__race_black                0.001481        0.003474          NaN                 NaN
-Soft voting ensemble network              bin__KIQ022                0.000817        0.001485          NaN                 NaN
-Soft voting ensemble network            num__DR1TFIBE                0.000783        0.003366          NaN                 NaN
-Soft voting ensemble network      bin__cardio_history                0.000592        0.003000          NaN                 NaN
-Soft voting ensemble network    num__alcohol_per_week                0.000523        0.004809          NaN                 NaN
-Soft voting ensemble network            num__LBXPLTSI                0.000247        0.005925          NaN                 NaN
-Soft voting ensemble network             bin__MCQ160A               -0.000394        0.002434          NaN                 NaN
-Soft voting ensemble network            num__DR1TSFAT               -0.000514        0.002789          NaN                 NaN
-Soft voting ensemble network              num__SLD012               -0.000559        0.002510          NaN                 NaN
-Soft voting ensemble network        bin__race_mexican               -0.000561        0.000900          NaN                 NaN
-Soft voting ensemble network              num__LBXHGB               -0.000846        0.003228          NaN                 NaN
-Soft voting ensemble network      num__equivalent_min               -0.000848        0.001565          NaN                 NaN
-Soft voting ensemble network              num__BMXLEG               -0.000943        0.004859          NaN                 NaN
-Soft voting ensemble network             num__BMXARMC               -0.001179        0.003777          NaN                 NaN
-Soft voting ensemble network            num__DR1TTFAT               -0.001387        0.005367          NaN                 NaN
-Soft voting ensemble network              num__KIQ481               -0.001399        0.002342          NaN                 NaN
-Soft voting ensemble network      num__smoking_status               -0.001490        0.002652          NaN                 NaN
-Soft voting ensemble network             bin__MCQ160M               -0.001862        0.001335          NaN                 NaN
-Soft voting ensemble network              bin__WHQ070               -0.002139        0.000584          NaN                 NaN
-Soft voting ensemble network            num__LBXNEPCT               -0.002167        0.003420          NaN                 NaN
-Soft voting ensemble network              num__PAD680               -0.002287        0.007443          NaN                 NaN
-Soft voting ensemble network            num__LBXHSCRP               -0.002356        0.003453          NaN                 NaN
-Soft voting ensemble network            num__INDFMPIR               -0.002686        0.003666          NaN                 NaN
-Soft voting ensemble network          bin__race_other               -0.002998        0.000940          NaN                 NaN
-Soft voting ensemble network            num__DR1TCARB               -0.003002        0.003781          NaN                 NaN
-Soft voting ensemble network            num__DR1TSUGR               -0.004359        0.005124          NaN                 NaN
-Soft voting ensemble network            num__DR1TKCAL               -0.004925        0.004108          NaN                 NaN
-Soft voting ensemble network            bin__DMDBORN4               -0.004977        0.002243          NaN                 NaN
+Soft voting ensemble network            num__RIDAGEYR                0.061085        0.009097          NaN                 NaN
+Soft voting ensemble network              num__WHD050                0.030040        0.012331          NaN                 NaN
+Soft voting ensemble network  num__waist_height_ratio                0.024527        0.006925          NaN                 NaN
+Soft voting ensemble network          num__pulse_mean                0.021046        0.007965          NaN                 NaN
+Soft voting ensemble network            num__dbp_mean                0.020687        0.007449          NaN                 NaN
+Soft voting ensemble network            num__LBXMCVSI                0.019335        0.006055          NaN                 NaN
+Soft voting ensemble network              num__LBXRDW                0.018656        0.005399          NaN                 NaN
+Soft voting ensemble network              num__BMXHIP                0.018487        0.003932          NaN                 NaN
+Soft voting ensemble network               num__LBXTC                0.018303        0.010112          NaN                 NaN
+Soft voting ensemble network              num__HUQ010                0.016528        0.007963          NaN                 NaN
+Soft voting ensemble network               num__BMXHT                0.015402        0.007966          NaN                 NaN
+Soft voting ensemble network              bin__BPQ080                0.013552        0.007573          NaN                 NaN
+Soft voting ensemble network               num__BMXWT                0.012754        0.006437          NaN                 NaN
+Soft voting ensemble network            num__sbp_mean                0.010646        0.008667          NaN                 NaN
+Soft voting ensemble network      bin__cardio_history                0.009884        0.002738          NaN                 NaN
+Soft voting ensemble network              bin__BPQ020                0.008822        0.005194          NaN                 NaN
+Soft voting ensemble network              num__BMXBMI                0.007582        0.006777          NaN                 NaN
+Soft voting ensemble network            num__LBXPLTSI                0.006817        0.004881          NaN                 NaN
+Soft voting ensemble network            num__DMDEDUC2                0.005669        0.005213          NaN                 NaN
+Soft voting ensemble network              num__LBXHGB                0.004948        0.003492          NaN                 NaN
+Soft voting ensemble network                num__phq9                0.004492        0.004651          NaN                 NaN
+Soft voting ensemble network      num__equivalent_min                0.003894        0.001537          NaN                 NaN
+Soft voting ensemble network          bin__race_black                0.003713        0.003107          NaN                 NaN
+Soft voting ensemble network              num__SLD013                0.003286        0.003011          NaN                 NaN
+Soft voting ensemble network            num__LBXHSCRP                0.002513        0.002793          NaN                 NaN
+Soft voting ensemble network             num__BMXARMC                0.002459        0.003372          NaN                 NaN
+Soft voting ensemble network            num__DR1TKCAL                0.002382        0.003184          NaN                 NaN
+Soft voting ensemble network            num__DR1TTFAT                0.002377        0.003583          NaN                 NaN
+Soft voting ensemble network          bin__race_asian                0.002129        0.002031          NaN                 NaN
+Soft voting ensemble network             bin__MCQ160L                0.002093        0.001457          NaN                 NaN
+Soft voting ensemble network            num__LBXWBCSI                0.002007        0.005294          NaN                 NaN
+Soft voting ensemble network            num__DR1TCARB                0.001789        0.003247          NaN                 NaN
+Soft voting ensemble network    num__alcohol_per_week                0.001672        0.004673          NaN                 NaN
+Soft voting ensemble network              num__LBDHDD                0.001596        0.004549          NaN                 NaN
+Soft voting ensemble network             bin__MCQ160A                0.000779        0.003271          NaN                 NaN
+Soft voting ensemble network             bin__MCQ160M                0.000512        0.001669          NaN                 NaN
+Soft voting ensemble network          bin__race_white                0.000450        0.003525          NaN                 NaN
+Soft voting ensemble network            bin__DMDBORN4                0.000135        0.002930          NaN                 NaN
+Soft voting ensemble network            num__INDFMPIR               -0.000005        0.003884          NaN                 NaN
+Soft voting ensemble network              num__PAD680               -0.000122        0.008662          NaN                 NaN
+Soft voting ensemble network            num__DR1TSFAT               -0.000387        0.002394          NaN                 NaN
+Soft voting ensemble network bin__race_other_hispanic               -0.000609        0.001948          NaN                 NaN
+Soft voting ensemble network              num__SLD012               -0.000757        0.002902          NaN                 NaN
+Soft voting ensemble network              num__BMXLEG               -0.000802        0.004990          NaN                 NaN
+Soft voting ensemble network      num__smoking_status               -0.000825        0.002028          NaN                 NaN
+Soft voting ensemble network              num__KIQ481               -0.000828        0.002850          NaN                 NaN
+Soft voting ensemble network            num__DR1TSUGR               -0.000929        0.005147          NaN                 NaN
+Soft voting ensemble network              bin__KIQ022               -0.001319        0.002145          NaN                 NaN
+Soft voting ensemble network            num__DR1TFIBE               -0.001330        0.002508          NaN                 NaN
+Soft voting ensemble network            bin__RIAGENDR               -0.001357        0.001800          NaN                 NaN
+Soft voting ensemble network              bin__ALQ111               -0.001371        0.001819          NaN                 NaN
+Soft voting ensemble network          bin__race_other               -0.002177        0.001486          NaN                 NaN
+Soft voting ensemble network              bin__WHQ070               -0.002605        0.001962          NaN                 NaN
+Soft voting ensemble network        bin__race_mexican               -0.004356        0.001879          NaN                 NaN
+Soft voting ensemble network            num__LBXNEPCT               -0.004604        0.003324          NaN                 NaN
 
 Feature importance: Stacking ensemble
             Model                  Feature  Permutation Importance  Std PermImport  Built-In FI  AVG Absolute Coeff
-Stacking ensemble            num__RIDAGEYR            6.889386e-02        0.008165          NaN                 NaN
-Stacking ensemble          num__pulse_mean            2.095886e-02        0.006474          NaN                 NaN
-Stacking ensemble  num__waist_height_ratio            2.031633e-02        0.004637          NaN                 NaN
-Stacking ensemble               num__BMXWT            1.952676e-02        0.003498          NaN                 NaN
-Stacking ensemble              num__BMXHIP            1.809187e-02        0.007275          NaN                 NaN
-Stacking ensemble              num__WHD050            1.793508e-02        0.006114          NaN                 NaN
-Stacking ensemble               num__BMXHT            1.450729e-02        0.010731          NaN                 NaN
-Stacking ensemble              bin__BPQ080            1.420114e-02        0.007008          NaN                 NaN
-Stacking ensemble              num__LBXRDW            1.197423e-02        0.004905          NaN                 NaN
-Stacking ensemble            num__dbp_mean            1.172112e-02        0.005974          NaN                 NaN
-Stacking ensemble            num__LBXMCVSI            5.870172e-03        0.004933          NaN                 NaN
-Stacking ensemble          bin__race_white            5.193802e-03        0.005567          NaN                 NaN
-Stacking ensemble               num__LBXTC            4.953070e-03        0.009762          NaN                 NaN
-Stacking ensemble              num__SLD013            4.643324e-03        0.003641          NaN                 NaN
-Stacking ensemble              num__HUQ010            4.620111e-03        0.006118          NaN                 NaN
-Stacking ensemble            num__LBXWBCSI            4.499857e-03        0.003692          NaN                 NaN
-Stacking ensemble              num__LBDHDD            3.619596e-03        0.003764          NaN                 NaN
-Stacking ensemble      bin__cardio_history            3.525096e-03        0.001949          NaN                 NaN
-Stacking ensemble          bin__race_black            3.374691e-03        0.003587          NaN                 NaN
-Stacking ensemble              num__BMXBMI            2.926049e-03        0.008674          NaN                 NaN
-Stacking ensemble              bin__BPQ020            2.686898e-03        0.004748          NaN                 NaN
-Stacking ensemble            num__LBXHSCRP            2.403514e-03        0.003073          NaN                 NaN
-Stacking ensemble            num__sbp_mean            2.136268e-03        0.005690          NaN                 NaN
-Stacking ensemble            num__DR1TTFAT            1.825418e-03        0.003687          NaN                 NaN
-Stacking ensemble             bin__MCQ160A            1.536692e-03        0.001364          NaN                 NaN
-Stacking ensemble            num__DR1TSFAT            1.213532e-03        0.003116          NaN                 NaN
-Stacking ensemble              num__BMXLEG            1.984587e-04        0.005599          NaN                 NaN
-Stacking ensemble      num__equivalent_min            1.319077e-07        0.002313          NaN                 NaN
-Stacking ensemble            num__LBXNEPCT           -2.795880e-04        0.003710          NaN                 NaN
-Stacking ensemble              num__LBXHGB           -3.907516e-04        0.003485          NaN                 NaN
-Stacking ensemble          bin__race_asian           -4.715844e-04        0.001440          NaN                 NaN
-Stacking ensemble              bin__WHQ070           -6.755887e-04        0.000404          NaN                 NaN
-Stacking ensemble              num__KIQ481           -7.012148e-04        0.002614          NaN                 NaN
-Stacking ensemble            num__DR1TSUGR           -8.795704e-04        0.002064          NaN                 NaN
-Stacking ensemble            bin__RIAGENDR           -8.976274e-04        0.002933          NaN                 NaN
-Stacking ensemble            num__DMDEDUC2           -1.357841e-03        0.003867          NaN                 NaN
-Stacking ensemble             bin__MCQ160M           -1.453291e-03        0.000915          NaN                 NaN
-Stacking ensemble          bin__race_other           -1.524086e-03        0.001390          NaN                 NaN
-Stacking ensemble            num__DR1TCARB           -1.879025e-03        0.003810          NaN                 NaN
-Stacking ensemble            num__DR1TKCAL           -2.008086e-03        0.002796          NaN                 NaN
-Stacking ensemble             bin__MCQ160L           -2.053083e-03        0.001117          NaN                 NaN
-Stacking ensemble              num__SLD012           -2.053568e-03        0.002339          NaN                 NaN
-Stacking ensemble    num__alcohol_per_week           -2.086202e-03        0.003677          NaN                 NaN
-Stacking ensemble            num__DR1TFIBE           -2.182031e-03        0.002166          NaN                 NaN
-Stacking ensemble              bin__KIQ022           -2.915129e-03        0.002469          NaN                 NaN
-Stacking ensemble             num__BMXARMC           -3.035816e-03        0.002156          NaN                 NaN
-Stacking ensemble            num__LBXPLTSI           -3.191527e-03        0.004061          NaN                 NaN
-Stacking ensemble      num__smoking_status           -3.344579e-03        0.002082          NaN                 NaN
-Stacking ensemble bin__race_other_hispanic           -3.605281e-03        0.001875          NaN                 NaN
-Stacking ensemble            bin__DMDBORN4           -3.912403e-03        0.002231          NaN                 NaN
-Stacking ensemble            num__INDFMPIR           -3.931768e-03        0.002708          NaN                 NaN
-Stacking ensemble                num__phq9           -4.022231e-03        0.003804          NaN                 NaN
-Stacking ensemble              bin__ALQ111           -4.339004e-03        0.001738          NaN                 NaN
-Stacking ensemble              num__PAD680           -4.445750e-03        0.003158          NaN                 NaN
-Stacking ensemble        bin__race_mexican           -5.484736e-03        0.001911          NaN                 NaN
+Stacking ensemble            num__RIDAGEYR                0.066255        0.009965          NaN                 NaN
+Stacking ensemble               num__BMXWT                0.025234        0.005083          NaN                 NaN
+Stacking ensemble  num__waist_height_ratio                0.025009        0.005101          NaN                 NaN
+Stacking ensemble              num__WHD050                0.024759        0.008488          NaN                 NaN
+Stacking ensemble          num__pulse_mean                0.022791        0.005048          NaN                 NaN
+Stacking ensemble               num__BMXHT                0.021379        0.013227          NaN                 NaN
+Stacking ensemble              num__BMXHIP                0.019990        0.007001          NaN                 NaN
+Stacking ensemble            num__dbp_mean                0.017727        0.006029          NaN                 NaN
+Stacking ensemble              num__LBXRDW                0.016733        0.004825          NaN                 NaN
+Stacking ensemble              bin__BPQ080                0.016336        0.005751          NaN                 NaN
+Stacking ensemble               num__LBXTC                0.012165        0.006676          NaN                 NaN
+Stacking ensemble            num__LBXMCVSI                0.009800        0.005600          NaN                 NaN
+Stacking ensemble              num__BMXBMI                0.008483        0.009217          NaN                 NaN
+Stacking ensemble              num__HUQ010                0.008208        0.006979          NaN                 NaN
+Stacking ensemble              num__LBDHDD                0.007897        0.004131          NaN                 NaN
+Stacking ensemble            num__sbp_mean                0.005948        0.004841          NaN                 NaN
+Stacking ensemble          bin__race_white                0.004894        0.005252          NaN                 NaN
+Stacking ensemble            num__DR1TSUGR                0.004704        0.003796          NaN                 NaN
+Stacking ensemble              num__SLD013                0.004482        0.002002          NaN                 NaN
+Stacking ensemble            num__LBXWBCSI                0.003882        0.005586          NaN                 NaN
+Stacking ensemble            num__LBXPLTSI                0.003565        0.003552          NaN                 NaN
+Stacking ensemble      bin__cardio_history                0.003541        0.002815          NaN                 NaN
+Stacking ensemble          bin__race_black                0.003452        0.003187          NaN                 NaN
+Stacking ensemble            num__DR1TFIBE                0.003017        0.001720          NaN                 NaN
+Stacking ensemble            num__DR1TSFAT                0.002698        0.002132          NaN                 NaN
+Stacking ensemble            num__DMDEDUC2                0.002605        0.006751          NaN                 NaN
+Stacking ensemble          bin__race_other                0.002385        0.001314          NaN                 NaN
+Stacking ensemble bin__race_other_hispanic                0.002105        0.001429          NaN                 NaN
+Stacking ensemble            num__LBXHSCRP                0.001958        0.001878          NaN                 NaN
+Stacking ensemble      num__equivalent_min                0.001778        0.002657          NaN                 NaN
+Stacking ensemble              num__KIQ481                0.001734        0.003036          NaN                 NaN
+Stacking ensemble              num__LBXHGB                0.001605        0.001308          NaN                 NaN
+Stacking ensemble            num__LBXNEPCT                0.000703        0.003850          NaN                 NaN
+Stacking ensemble                num__phq9                0.000606        0.002594          NaN                 NaN
+Stacking ensemble            num__DR1TTFAT                0.000457        0.005529          NaN                 NaN
+Stacking ensemble             bin__MCQ160A                0.000253        0.000867          NaN                 NaN
+Stacking ensemble            bin__RIAGENDR                0.000165        0.000700          NaN                 NaN
+Stacking ensemble              bin__WHQ070                0.000061        0.000882          NaN                 NaN
+Stacking ensemble      num__smoking_status                0.000028        0.002673          NaN                 NaN
+Stacking ensemble              num__PAD680                0.000003        0.004221          NaN                 NaN
+Stacking ensemble            num__DR1TCARB               -0.000173        0.004250          NaN                 NaN
+Stacking ensemble            num__DR1TKCAL               -0.000177        0.004049          NaN                 NaN
+Stacking ensemble            num__INDFMPIR               -0.000253        0.002241          NaN                 NaN
+Stacking ensemble             bin__MCQ160L               -0.000647        0.002314          NaN                 NaN
+Stacking ensemble    num__alcohol_per_week               -0.000811        0.002434          NaN                 NaN
+Stacking ensemble          bin__race_asian               -0.000871        0.001001          NaN                 NaN
+Stacking ensemble              num__BMXLEG               -0.001198        0.003212          NaN                 NaN
+Stacking ensemble              num__SLD012               -0.001217        0.003866          NaN                 NaN
+Stacking ensemble             bin__MCQ160M               -0.001420        0.000967          NaN                 NaN
+Stacking ensemble              bin__BPQ020               -0.001489        0.006937          NaN                 NaN
+Stacking ensemble             num__BMXARMC               -0.002369        0.001113          NaN                 NaN
+Stacking ensemble        bin__race_mexican               -0.002851        0.002328          NaN                 NaN
+Stacking ensemble            bin__DMDBORN4               -0.002898        0.001024          NaN                 NaN
+Stacking ensemble              bin__KIQ022               -0.003100        0.002469          NaN                 NaN
+Stacking ensemble              bin__ALQ111               -0.004419        0.001917          NaN                 NaN
 
 Feature importance: ensemble network
            Model                  Feature  Permutation Importance  Std PermImport  Built-In FI  AVG Absolute Coeff

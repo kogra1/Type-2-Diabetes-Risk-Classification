@@ -16,7 +16,6 @@ from load_data import load_nhanes, TARGET, NUMERIC_COLS, BINARY_COLS
 from sklearn.inspection import permutation_importance
 import numpy as np
 from ensemble import create_ensemble, create_bagging, create_boosting
-from xgboost import XGBClassifier
 
 
 SEED = 35
@@ -85,7 +84,6 @@ def base_models():
     return[
         ("rf", RandomForestClassifier(n_estimators=300, min_samples_split=5, min_samples_leaf=2, random_state=SEED)),
         ("lr", LogisticRegression(max_iter=1000, random_state=SEED)),
-        ("xgb", XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05, random_state=SEED))
     ]
 
 def regularized_network():
