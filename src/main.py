@@ -16,12 +16,15 @@ from load_data import load_nhanes, TARGET, NUMERIC_COLS, BINARY_COLS
 from sklearn.inspection import permutation_importance
 import numpy as np
 from ensemble import create_ensemble, create_bagging, create_boosting
-from xgboost import XGBClassifier
+#from xgboost import XGBClassifier
+from sklearn.base import clone 
+from imblearn.over_sampling import SMOTE
+from imblearn.pipeline import Pipeline as ImbPipeline
 
 
 SEED = 35
 CLASS_NAMES = ["Low", "Prediabetes", "Diabetes"]
-
+#CLASS_NAMES = ["Low", "Diabetes"] # leftover from testing with only two classes
 def logistic_regression(X_train, y_train):
     """
     Trains a logistic regression model.
@@ -85,7 +88,7 @@ def base_models():
     return[
         ("rf", RandomForestClassifier(n_estimators=300, min_samples_split=5, min_samples_leaf=2, random_state=SEED)),
         ("lr", LogisticRegression(max_iter=1000, random_state=SEED)),
-        ("xgb", XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05, random_state=SEED))
+        #("xgb", XGBClassifier(n_estimators=200, max_depth=3, learning_rate=0.05, random_state=SEED))
     ]
 
 def regularized_network():
@@ -136,6 +139,12 @@ def main():
 
     # ===== Step 3: Train-Test Split =====
     # Splits the data into 80% train and 20% test using stratified splitting
+
+    # BINARY TEST: 
+    """
+    y = y.replace({0: 0, 1: 1, 2: 1})
+    """
+    
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=SEED, stratify=y)
 
     # ===== Step 4: Train-Validation Split =====
@@ -161,6 +170,25 @@ def main():
     X_train = preprocessor.fit_transform(X_train)
     X_validation = preprocessor.transform(X_validation)
     X_test = preprocessor.transform(X_test)
+
+    X_train_unsmoted = X_train.copy()
+    y_train_unsmoted = y_train.copy()
+
+    # ===== Step 5.5: SMOTE =====
+
+    print("\nClass distribution pre-SMOTE:")
+    print(y_train.value_counts().sort_index())
+
+    smote = SMOTE(
+        sampling_strategy="not majority",
+        random_state=SEED,
+        k_neighbors=5
+    )
+
+    X_train, y_train = smote.fit_resample(X_train, y_train)
+
+    print("\nClass distribution post-SMOTE:")
+    print(y_train.value_counts().sort_index())
 
     # ===== Step 6: Train Multiple Models =====
     # Define the list of models to be trained and evaluated
@@ -202,7 +230,7 @@ def main():
 
     # Iterate over each model, train it, and evaluate its performance on the validation set
     for name, model in models:
-        train_accuracy = accuracy_score(y_train, model.predict(X_train))
+        train_accuracy = accuracy_score(y_train_unsmoted, model.predict(X_train_unsmoted))
         accuracy, confusion, report = evaluate_model(model, X_validation, y_validation)
         y_pred = model.predict(X_validation)
 
@@ -328,6 +356,11 @@ def main():
     print(f"Confusion Matrix:\n{confusion}")
     print(f"Classification Report:\n{report}")
 
+    """ REMOVE ONCE NO LONGER NEEDED
+    y_pred = best_model.predict(X_test)
+
+    diabetes_confusion_analysis(y_test, y_pred)
+    """
 
     # ===== Step 8.5: Final Model Importance Test =====
 
@@ -399,11 +432,47 @@ def main():
     # The test set stays reserved for the final model in Step 8.
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     print()
-    for label, columns in [(f"all {len(feature_names)} features", slice(None)),
-                           (f"top {len(feature_indices)} features", feature_indices)]:
-        scores = cross_validate(drop_model, X_train[:, columns], y_train, cv=cv, scoring=["accuracy", "f1_macro"])
-        print(f"{drop_name}, {label}: CV accuracy {scores['test_accuracy'].mean():.4f}, "
-              f"CV macro F1 {scores['test_f1_macro'].mean():.4f}")
+    """
+    for label, columns in [
+        (f"all {len(feature_names)} features", slice(None)),
+        (f"top {len(feature_indices)} features", feature_indices)
+    ]:
+        scores = cross_validate(
+            drop_model,
+            X_train[:, columns],
+            y_train,
+            cv=cv,
+            scoring=["accuracy", "f1_macro"]
+        )
+        
+        print(
+            f"{drop_name}, {label}: "
+            CV accuracy {scores['test_accuracy'].mean():.4f}, "
+            f"CV macro F1 {scores['test_f1_macro'].mean():.4f}")
+    """
+
+    cv_model = ImbPipeline([
+        ("smote", SMOTE(random_state=SEED, k_neighbors=5)),
+        ("classifier", clone(drop_model))
+    ])
+    for label, columns in [
+        (f"all {len(feature_names)} features", slice(None)),
+        (f"top {len(feature_indices)} features", feature_indices)
+    ]:
+        scores = cross_validate(
+            cv_model,
+            X_train_unsmoted[:, columns],
+            y_train_unsmoted,
+            cv=cv,
+            scoring=["accuracy", "f1_macro"]
+        )
+
+        print(
+            f"{drop_name}, {label}: "
+            f"CV accuracy {scores['test_accuracy'].mean():.4f}, "
+            f"CV macro F1 {scores['test_f1_macro'].mean():.4f}"
+        )
+
 
 if __name__ == "__main__":
     main()
