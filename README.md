@@ -2,7 +2,7 @@
 
 # Authors
 1. Kyle O'Grady
-2. Nicolo Zanotti
+2. Nicolò Zanotti
 3. Lilith Sagarin
 
 Predicts whether an adult is at **low risk**, has **prediabetes** or has **diabetes**, using health survey data from
