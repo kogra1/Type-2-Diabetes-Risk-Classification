@@ -19,12 +19,13 @@ from ensemble import create_ensemble, create_bagging, create_boosting
 #from xgboost import XGBClassifier
 from sklearn.base import clone 
 from imblearn.over_sampling import SMOTE
+from imblearn.over_sampling import BorderlineSMOTE
 from imblearn.pipeline import Pipeline as ImbPipeline
 
 
 SEED = 35
 CLASS_NAMES = ["Low", "Prediabetes", "Diabetes"]
-#CLASS_NAMES = ["Low", "Diabetes"] # leftover from testing with only two classes
+#CLASS_NAMES = ["Low", "Diabetes"] # use this if you want to combine prediabetes and diabetes
 def logistic_regression(X_train, y_train):
     """
     Trains a logistic regression model.
@@ -140,10 +141,10 @@ def main():
     # ===== Step 3: Train-Test Split =====
     # Splits the data into 80% train and 20% test using stratified splitting
 
-    # BINARY TEST: 
-    """
-    y = y.replace({0: 0, 1: 1, 2: 1})
-    """
+    
+    # Uncomment this if you want to test as a binary classifier between low and diabetes (all prediabetes results are treated as diabetes)
+    # y = y.replace({0: 0, 1: 1, 2: 1})
+    
     
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=SEED, stratify=y)
 
@@ -179,11 +180,20 @@ def main():
     print("\nClass distribution pre-SMOTE:")
     print(y_train.value_counts().sort_index())
 
+    # Use if you want to use regular SMOTE
     smote = SMOTE(
         sampling_strategy="not majority",
         random_state=SEED,
         k_neighbors=5
     )
+
+    # Use if you want to use BorderlineSMOTE
+    """smote = BorderlineSMOTE(
+        sampling_strategy="not majority",
+        kind='borderline-1',
+        random_state=SEED,
+        k_neighbors=5
+    )"""
 
     X_train, y_train = smote.fit_resample(X_train, y_train)
 
@@ -191,6 +201,7 @@ def main():
     print(y_train.value_counts().sort_index())
 
     # ===== Step 6: Train Multiple Models =====
+    # Now also includes permutation importance
     # Define the list of models to be trained and evaluated
     models = [
         ("Logistic Regression", logistic_regression(X_train, y_train)),
@@ -225,85 +236,104 @@ def main():
         ("FFNN (100, relu)", feed_forward_neural_network(X_train, y_train, hidden_layer_sizes=(100,), activation="relu", max_iter=1000)),
     ]
 
+    models_unsmoted = [
+        ("Logistic Regression", logistic_regression(X_train_unsmoted, y_train_unsmoted)),
+        ("KNN (k=3)", knn_classifier(X_train_unsmoted, y_train_unsmoted, 3)),
+        ("KNN (k=5)", knn_classifier(X_train_unsmoted, y_train_unsmoted, 5)),
+        ("KNN (k=7)", knn_classifier(X_train_unsmoted, y_train_unsmoted, 7)),
+        ("KNN (k=9)", knn_classifier(X_train_unsmoted, y_train_unsmoted, 9)),
+        ("Decision Tree (depth=None)", decision_tree_classifier(X_train_unsmoted, y_train_unsmoted, depth=None)),
+        ("Decision Tree (depth=3)", decision_tree_classifier(X_train_unsmoted, y_train_unsmoted, depth=3)),
+        ("Decision Tree (depth=5)", decision_tree_classifier(X_train_unsmoted, y_train_unsmoted, depth=5)),
+        ("Decision Tree (depth=7)", decision_tree_classifier(X_train_unsmoted, y_train_unsmoted, depth=7)),
+        ("Random Forest (n=50, depth=None)", random_forest_classifier(X_train_unsmoted, y_train_unsmoted, n_estimators=50, depth=None)),
+        ("Random Forest (n=50, depth=5)", random_forest_classifier(X_train_unsmoted, y_train_unsmoted, n_estimators=50, depth=5)),
+        ("Random Forest (n=50, depth=10)", random_forest_classifier(X_train_unsmoted, y_train_unsmoted, n_estimators=50, depth=10)),
+        ("Random Forest (n=100, depth=None)", random_forest_classifier(X_train_unsmoted, y_train_unsmoted, n_estimators=100, depth=None)),
+        ("Random Forest (n=100, depth=5)", random_forest_classifier(X_train_unsmoted, y_train_unsmoted, n_estimators=100, depth=5)),
+        ("Random Forest (n=100, depth=10)", random_forest_classifier(X_train_unsmoted, y_train_unsmoted, n_estimators=100, depth=10)),
+        ("SVM (linear, C=0.1)", svm_classifier(X_train_unsmoted, y_train_unsmoted, kernel="linear", C=0.1)),
+        ("SVM (linear, C=1)", svm_classifier(X_train_unsmoted, y_train_unsmoted, kernel="linear", C=1)),
+        ("SVM (linear, C=10)", svm_classifier(X_train_unsmoted, y_train_unsmoted, kernel="linear", C=10)),
+        ("SVM (rbf, C=0.1)", svm_classifier(X_train_unsmoted, y_train_unsmoted, kernel="rbf", C=0.1)),
+        ("SVM (rbf, C=1)", svm_classifier(X_train_unsmoted, y_train_unsmoted, kernel="rbf", C=1)),
+        ("SVM (rbf, C=10)", svm_classifier(X_train_unsmoted, y_train_unsmoted, kernel="rbf", C=10)),
+        #ensemble models
+        ("Soft voting ensemble", create_ensemble(base_models(), X_train_unsmoted, y_train_unsmoted)),
+        ("Soft voting ensemble network", create_ensemble(base_models() + [("ensemble network", regularized_network())], X_train_unsmoted, y_train_unsmoted)),
+        ("Hard voting ensemble", create_ensemble(base_models(), X_train_unsmoted, y_train_unsmoted, method="hard")),
+        ("Stacking ensemble", create_ensemble(base_models(), X_train_unsmoted, y_train_unsmoted, method="stacking")),
+        ("ensemble network", create_bagging(regularized_network(), X_train_unsmoted, y_train_unsmoted, seed=SEED)),
+        ("Boosted trees (depth=3)", create_boosting(DecisionTreeClassifier(max_depth=3, random_state=SEED), X_train_unsmoted, y_train_unsmoted, seed=SEED)),
+        # FFNN: 1 hidden layer with 100 neurons, ReLU activation
+        ("FFNN (100, relu)", feed_forward_neural_network(X_train_unsmoted, y_train_unsmoted, hidden_layer_sizes=(100,), activation="relu", max_iter=1000)),
+    ]
+
     # Initialize a list to store the evaluation results for each model
     rows = []
 
-    # Iterate over each model, train it, and evaluate its performance on the validation set
-    for name, model in models:
-        train_accuracy = accuracy_score(y_train_unsmoted, model.predict(X_train_unsmoted))
-        accuracy, confusion, report = evaluate_model(model, X_validation, y_validation)
-        y_pred = model.predict(X_validation)
-
-        print(f"{name} Validation Accuracy: {accuracy}")
-        print(f"Confusion Matrix:\n{confusion}")
-        print(f"Classification Report:\n{report}")
-
-        # Precision, recall, and F1 are macro averages (each of the 3 classes weighted equally)
-        rows.append({
-            "Model": name,
-            "Train Accuracy": train_accuracy,
-            "Validation Accuracy": accuracy,
-            "Precision": precision_score(y_validation, y_pred, average="macro", zero_division=0),
-            "Recall": recall_score(y_validation, y_pred, average="macro"),
-            "F1-Score": f1_score(y_validation, y_pred, average="macro"),
-        })
-
-    # Comparison table of all models on the validation set
-    final_report = pd.DataFrame(rows).set_index("Model").round(4)
-    print(final_report.to_string())
-
-
-    # ===== Step 6.5: Feature Importance With Permutation =====
-
+    importance_results = []
     feature_names = preprocessor.get_feature_names_out()
 
-    importance_results = []
-    # at the moment only works for single models, not pipelines, but that can be fixed when we combine things
-    for name, model in models:
-        result = permutation_importance(
-            model,
-            X_validation,
-            y_validation,
-            scoring="f1_macro",
-            n_repeats=10,
-            random_state=SEED,
-            n_jobs=-1
-        )
 
-        built_in_fi = None
-        average_absolute_coefficient = None
 
-        # checks whether feature_importances_ works (it should for Random Forest and Decision Trees)
-        if hasattr(model, "feature_importances_"):
-            built_in_fi = np.asarray(model.feature_importances_).ravel()
+    # Iterate over each model, train it, and evaluate its performance on the validation set
+    for is_smote, model_set, X_train_set, y_train_set in [
+        ("No Smote", models_unsmoted, X_train_unsmoted, y_train_unsmoted),
+        ("Smote", models, X_train, y_train)
+    ]:
+        for name, model in model_set:
+            train_accuracy = accuracy_score(y_train_set, model.predict(X_train_set))
+            accuracy, confusion, report = evaluate_model(model, X_validation, y_validation)
+            y_pred = model.predict(X_validation)
+
+            print(f"{name} Validation Accuracy: {accuracy}")
+            print(f"Confusion Matrix:\n{confusion}")
+            print(f"Classification Report:\n{report}")
+
+            # Precision, recall, and F1 are macro averages (each of the 3 classes weighted equally)
+            rows.append({
+                "Model": name,
+                "SMOTE": is_smote,
+                "Train Accuracy": train_accuracy,
+                "Validation Accuracy": accuracy,
+                "Precision": precision_score(y_validation, y_pred, average="macro", zero_division=0),
+                "Recall": recall_score(y_validation, y_pred, average="macro"),
+                "F1-Score": f1_score(y_validation, y_pred, average="macro"),
+            })
+            # permutation importance handled here 
+            result = permutation_importance(
+                model,
+                X_validation,
+                y_validation,
+                scoring="f1_macro",
+                n_repeats=10,
+                random_state=SEED,
+                n_jobs=-1
+            )
+
+            
+
+            for index, feature in enumerate(feature_names):
+                importance_results.append({
+                    "Model": name,
+                    "SMOTE": is_smote,
+                    "Feature": feature,
+                    "Permutation Importance": result.importances_mean[index],
+                    "Std PermImport": result.importances_std[index],
+                })
+
+    # Comparison table of all models on the validation set
+    final_report = pd.DataFrame(rows).set_index(["Model", "SMOTE"]).round(4)
+    print(final_report.to_string())
 
     
-        # checks whether coef_ works (it should for Logistic Regression and Linear SVM)
-        elif hasattr(model, "coef_"):
-            coefficients = np.asarray(model.coef_)
-            if coefficients.ndim == 1:
-                coefficients = coefficients.reshape(-1,1)
-            
-            
-            average_absolute_coefficient = np.mean(np.abs(coefficients), axis=0)
-
-            
-
-        for index, feature in enumerate(feature_names):
-            importance_results.append({
-                "Model": name,
-                "Feature": feature,
-                "Permutation Importance": result.importances_mean[index],
-                "Std PermImport": result.importances_std[index],
-                "Built-In FI": built_in_fi[index] if built_in_fi is not None else np.nan,
-                "AVG Absolute Coeff": average_absolute_coefficient[index] if average_absolute_coefficient is not None else np.nan,
-            })
         
     importances = pd.DataFrame(importance_results)
     # Sort by model name, and by importance within each model
     importances = importances.sort_values(
-        ["Model", "Permutation Importance"],
-        ascending=[True, False]
+        ["Model", "SMOTE", "Permutation Importance"],
+        ascending=[True, True, False]
     ).reset_index(drop=True)
 
 
@@ -314,33 +344,32 @@ def main():
     )
     # Examine importance for each model, write to txt for easier readability and not overfilling terminal
     with open("importance_output.txt", "w") as output_file:
-        for name in importances["Model"].unique():
-            print(f"\nFeature importance: {name}", file=output_file)
+        for (name, smote_status), group in importances.groupby(["Model", "SMOTE"]):
+            print(f"\nFeature importance: {name} ({smote_status})", file=output_file)
 
-            model_importance = (
+            """model_importance = (
                 importances[importances["Model"] == name]
                 .sort_values("Permutation Importance", ascending=False)
+            )"""
+            model_importance = group.sort_values(
+                "Permutation Importance",
+                ascending=False
             )
 
             print(model_importance.to_string(index=False), file=output_file)
 
-    # Uncomment to print to terminal (not recommended)
-    """for name in importances["Model"].unique():
-        print(f"\nFeature importance: {name}")
-
-        model_importance = (
-            importances[importances["Model"] == name]
-            .sort_values("Permutation Importance", ascending=False)
-        )
-
-        print(model_importance.to_string(index=False))"""
 
     # ===== Step 7: Final Model Selection =====
     # Picks the model with the best validation F1-score (macro).
     # Models within 0.005 of the best count as tied, and the tie goes to the higher validation accuracy.
     tied = final_report[final_report["F1-Score"] >= final_report["F1-Score"].max() - 0.005]
-    best_name = tied["Validation Accuracy"].idxmax()
-    best_model = dict(models)[best_name]
+    best_thing = tied["Validation Accuracy"].idxmax()
+    best_name = best_thing[0]
+    best_smote = best_thing[1]
+    if best_smote == "Smote":
+        best_model = dict(models)[best_name]
+    else:
+        best_model = dict(models_unsmoted)[best_name]
     print(f"Best model on the validation set: {best_name}")
     """
     Macro F1 is used instead of accuracy because the classes are unbalanced (58% low risk):
@@ -356,12 +385,6 @@ def main():
     print(f"Confusion Matrix:\n{confusion}")
     print(f"Classification Report:\n{report}")
 
-    """ REMOVE ONCE NO LONGER NEEDED
-    y_pred = best_model.predict(X_test)
-
-    diabetes_confusion_analysis(y_test, y_pred)
-    """
-
     # ===== Step 8.5: Final Model Importance Test =====
 
     new_importance_results = []
@@ -375,23 +398,6 @@ def main():
             n_jobs=-1
         )
 
-    built_in_fi = None
-    average_absolute_coefficient = None
-
-    #coefficients = None
-    # checks whether feature_importances_ works (it should for Random Forest and Decision Trees)
-    if hasattr(best_model, "feature_importances_"):
-        built_in_fi = np.asarray(best_model.feature_importances_).ravel()
-
-    
-    # checks whether coef_ works (it should for Logistic Regression and Linear SVM)
-    elif hasattr(best_model, "coef_"):
-        coefficients = np.asarray(best_model.coef_)
-        if coefficients.ndim == 1:
-            coefficients = coefficients.reshape(-1,1)
-            
-            
-        average_absolute_coefficient = np.mean(np.abs(coefficients), axis=0)
 
 
     for index, feature in enumerate(feature_names):
@@ -400,8 +406,6 @@ def main():
             "Feature": feature,
             "Permutation Importance": result.importances_mean[index],
             "Std PermImport": result.importances_std[index],
-            "Built-In FI": built_in_fi[index] if built_in_fi is not None else np.nan,
-            "AVG Absolute Coeff": average_absolute_coefficient[index] if average_absolute_coefficient is not None else np.nan,
         })
 
     best_importances = pd.DataFrame(new_importance_results)
@@ -432,24 +436,24 @@ def main():
     # The test set stays reserved for the final model in Step 8.
     cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=SEED)
     print()
-    """
+    
     for label, columns in [
         (f"all {len(feature_names)} features", slice(None)),
         (f"top {len(feature_indices)} features", feature_indices)
     ]:
         scores = cross_validate(
             drop_model,
-            X_train[:, columns],
-            y_train,
+            X_train_unsmoted[:, columns],
+            y_train_unsmoted,
             cv=cv,
             scoring=["accuracy", "f1_macro"]
         )
         
         print(
             f"{drop_name}, {label}: "
-            CV accuracy {scores['test_accuracy'].mean():.4f}, "
+            f"CV accuracy {scores['test_accuracy'].mean():.4f}, "
             f"CV macro F1 {scores['test_f1_macro'].mean():.4f}")
-    """
+
 
     cv_model = ImbPipeline([
         ("smote", SMOTE(random_state=SEED, k_neighbors=5)),
