@@ -1,0 +1,9 @@
+Model,Accuracy,F1-Score,F1 low (95%),F1 high (95%),Recall Prediabetes,Recall Diabetes
+Soft voting ensemble network (final model),0.6239,0.5742,0.5438,0.602,0.431,0.6649
+Baseline,0.5777,0.2441,0.236,0.2515,0.0,0.0
+"Stacking (LR, SVM, FFNN)",0.6283,0.5891,0.5609,0.6198,0.5207,0.6546
+Logistic Regression (C=0.01),0.6187,0.578,0.5473,0.6089,0.4655,0.6959
+SVM (rbf),0.6143,0.573,0.5422,0.6018,0.4828,0.6598
+Logistic Regression,0.6143,0.5714,0.542,0.6022,0.4517,0.6804
+"Soft voting (LR, SVM, FFNN)",0.6466,0.5775,0.5483,0.607,0.3724,0.6031
+FFNN (alpha=1),0.6518,0.5811,0.5479,0.6113,0.4034,0.5464

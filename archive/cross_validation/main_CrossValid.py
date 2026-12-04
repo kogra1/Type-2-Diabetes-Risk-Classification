@@ -17,9 +17,9 @@ from sklearn.neural_network import MLPClassifier
 from sklearn.svm import SVC
 from sklearn.metrics import accuracy_score, confusion_matrix, classification_report, precision_score, recall_score, f1_score
 
-# load_data.py lives in src/, next to this folder
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from load_data import load_nhanes, TARGET, NUMERIC_COLS, BINARY_COLS
+# the project folder, two levels up, so that src/ can be imported
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from src.load_data import load_nhanes, TARGET, NUMERIC_COLS, BINARY_COLS
 
 SEED = 35
 CLASS_NAMES = ["Low", "Prediabetes", "Diabetes"]
