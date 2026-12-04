@@ -217,7 +217,8 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-#Project specific
+# Project specific
 data/
-*.csv
 nhanes_data/
+*.csv
+!results/*.csv

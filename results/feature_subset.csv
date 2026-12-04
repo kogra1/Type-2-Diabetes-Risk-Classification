@@ -1,0 +1,5 @@
+Model,SMOTE,Features,CV Accuracy,CV F1-Score
+"SVM (linear, C=0.1)",No,all 55,0.655,0.5466
+"SVM (linear, C=0.1)",No,top 25,0.6488,0.5166
+"SVM (linear, C=0.1)",Yes,all 55,0.61,0.5744
+"SVM (linear, C=0.1)",Yes,top 25,0.5986,0.5646

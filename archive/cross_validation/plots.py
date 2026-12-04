@@ -6,29 +6,36 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
-from sklearn.model_selection import train_test_split, learning_curve, validation_curve, cross_val_predict
+from sklearn.model_selection import (train_test_split, StratifiedKFold, learning_curve,
+                                     validation_curve, cross_val_predict)
+from sklearn.pipeline import Pipeline
 from sklearn.neural_network import MLPClassifier
 from sklearn.metrics import log_loss, accuracy_score, ConfusionMatrixDisplay
-from sklearn.base import clone
 
-# load_data.py, models.py and the other modules live in src/, next to this folder
-sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
-from load_data import load_nhanes, TARGET
-from models import make_preprocessor, make_pipeline, make_models, make_cv, SEED, CLASS_NAMES
-from models import make_ensembles
+# the project folder, two levels up, so that src/ can be imported
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
+from src.load_data import load_nhanes, TARGET
+from main_CrossValid import (make_preprocessor, SEED, N_SPLITS, CLASS_NAMES,
+                             logistic_regression, knn_classifier, decision_tree_classifier,
+                             random_forest_classifier, svm_classifier, feed_forward_neural_network)
 
 os.makedirs("plots", exist_ok=True)
-cv = make_cv()
+cv = StratifiedKFold(n_splits=N_SPLITS, shuffle=True, random_state=SEED)
 
-# The best configuration of each family (from the CV results), defined once in models.py
-MODELS = {name: model for name, model in make_models().items() if name != "Baseline"}
-BEST_NAME = "Stacking (LR, SVM, FFNN)"
-BEST = make_ensembles()[BEST_NAME]
+# The best configuration of each family (from the CV results)
+MODELS = {
+    "Logistic Regression": logistic_regression(C=1, class_weight="balanced"),
+    "KNN (k=25)": knn_classifier(25),
+    "Decision Tree": decision_tree_classifier(depth=10, min_samples_leaf=40, class_weight="balanced"),
+    "Random Forest": random_forest_classifier(300, None, min_samples_leaf=5, class_weight="balanced_subsample"),
+    "SVM (rbf)": svm_classifier("rbf", C=10, gamma=0.003, class_weight="balanced"),
+    "FFNN": feed_forward_neural_network((64, 32), "relu", 1000, alpha=0.1, early_stopping=True),
+}
+BEST = "Random Forest"   # best model in cross-validation, evaluated on the test set
 
 
-def variant(name, **params):
-    """A copy of the best configuration of a family with some parameters changed."""
-    return clone(MODELS[name]).set_params(**params)
+def make_pipe(model):
+    return Pipeline([("preprocessor", make_preprocessor()), ("model", model)])
 
 
 def save(fig, name):
@@ -71,9 +78,9 @@ def plot_epochs(X_tr, y_tr, X_val, y_val, n_epochs=150):
 
 # Learning curves
 def plot_learning_curves(X, y):
-    fig, axes = plt.subplots(3, 3, figsize=(15, 12))
+    fig, axes = plt.subplots(2, 3, figsize=(15, 8))
     for ax, (name, model) in zip(axes.ravel(), MODELS.items()):
-        sizes, train, val = learning_curve(make_pipeline(model), X, y, cv=cv, scoring="f1_macro",
+        sizes, train, val = learning_curve(make_pipe(model), X, y, cv=cv, scoring="f1_macro",
                                            train_sizes=np.linspace(0.1, 1.0, 5), n_jobs=-1)
         ax.plot(sizes, train.mean(axis=1), marker="o", label="train")
         ax.plot(sizes, val.mean(axis=1), marker="o", label="validation")
@@ -87,16 +94,19 @@ def plot_learning_curves(X, y):
 def plot_validation_curves(X, y):
     # (title, model, parameter, values, log scale)
     specs = [
-        ("KNN: k", MODELS["KNN (k=25)"], "n_neighbors", [3, 5, 10, 15, 25, 40, 60], False),
-        ("Decision Tree: max_depth", MODELS["Decision Tree"], "max_depth", [2, 3, 5, 7, 10, 15], False),
-        ("Random Forest: max_depth", variant("Random Forest", n_estimators=200),
+        ("KNN: k", knn_classifier(15), "n_neighbors", [3, 5, 10, 15, 25, 40, 60], False),
+        ("Decision Tree: max_depth", decision_tree_classifier(min_samples_leaf=40, class_weight="balanced"),
+         "max_depth", [2, 3, 5, 7, 10, 15], False),
+        ("Random Forest: max_depth", random_forest_classifier(200, None, min_samples_leaf=5, class_weight="balanced_subsample"),
          "max_depth", [2, 4, 6, 8, 12, 16], False),
-        ("Logistic Regression: C", MODELS["Logistic Regression"], "C", [0.001, 0.01, 0.1, 1, 10, 100], True),
-        ("SVM (rbf): C", MODELS["SVM (rbf)"], "C", [0.1, 0.3, 1, 3, 10, 30], True),
+        ("Logistic Regression: C", logistic_regression(class_weight="balanced"),
+         "C", [0.001, 0.01, 0.1, 1, 10, 100], True),
+        ("SVM (rbf): C", svm_classifier("rbf", C=1, gamma=0.003, class_weight="balanced"),
+         "C", [0.1, 0.3, 1, 3, 10, 30], True),
     ]
     fig, axes = plt.subplots(2, 3, figsize=(15, 8))
     for ax, (title, model, param, values, log) in zip(axes.ravel(), specs):
-        train, val = validation_curve(make_pipeline(model), X, y, param_name=f"model__{param}",
+        train, val = validation_curve(make_pipe(model), X, y, param_name=f"model__{param}",
                                       param_range=values, cv=cv, scoring="f1_macro", n_jobs=-1)
         ax.plot(values, train.mean(axis=1), marker="o", label="train")
         ax.plot(values, val.mean(axis=1), marker="o", label="validation")
@@ -112,7 +122,7 @@ def plot_validation_curves(X, y):
 # Barplot of the CV results
 def plot_report():
     if not os.path.exists("cv_report.csv"):
-        print("Plot 4 skipped: run run_cv.py first (it writes cv_report.csv)")
+        print("Plot 4 skipped: add final_report.to_csv('cv_report.csv') in main_CrossValid.py and run it first")
         return
     r = pd.read_csv("cv_report.csv", index_col="Model").sort_values("F1-Score")
     pos = np.arange(len(r))
@@ -131,9 +141,9 @@ def plot_report():
 # Confusion matrices
 def plot_confusion(X_train, y_train, X_test, y_test):
     # out-of-fold predictions on the training set, one panel per family
-    fig, axes = plt.subplots(3, 3, figsize=(15, 12))
+    fig, axes = plt.subplots(2, 3, figsize=(15, 9))
     for ax, (name, model) in zip(axes.ravel(), MODELS.items()):
-        y_pred = cross_val_predict(make_pipeline(model), X_train, y_train, cv=cv, n_jobs=-1)
+        y_pred = cross_val_predict(make_pipe(model), X_train, y_train, cv=cv, n_jobs=-1)
         ConfusionMatrixDisplay.from_predictions(y_train, y_pred, display_labels=CLASS_NAMES,
                                                 normalize="true", values_format=".2f",
                                                 cmap="Blues", colorbar=False, ax=ax)
@@ -141,12 +151,12 @@ def plot_confusion(X_train, y_train, X_test, y_test):
     save(fig, "5a_confusion_cv.png")
 
     # best model: trained on the whole training set, evaluated once on the test set
-    best = make_pipeline(BEST).fit(X_train, y_train)
+    best = make_pipe(MODELS[BEST]).fit(X_train, y_train)
     fig, ax = plt.subplots(figsize=(5.5, 5))
     ConfusionMatrixDisplay.from_estimator(best, X_test, y_test, display_labels=CLASS_NAMES,
-                                      normalize="true", values_format=".2f",
-                                      cmap="Blues", colorbar=False, ax=ax)
-    ax.set_title(f"{BEST_NAME}: test set")
+                                          normalize="true", values_format=".2f",
+                                          cmap="Blues", colorbar=False, ax=ax)
+    ax.set_title(f"{BEST}: test set")
     save(fig, "5b_confusion_test.png")
 
 
@@ -154,7 +164,7 @@ def main():
     df = load_nhanes()
     X, y = df.drop(columns=TARGET), df[TARGET]
 
-    # same split as run_cv.py
+    # same split as main_CrossValid.py
     X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=SEED, stratify=y)
     # validation set taken from the training set
     X_tr, X_val, y_tr, y_val = train_test_split(X_train, y_train, test_size=0.2, random_state=SEED, stratify=y_train)
