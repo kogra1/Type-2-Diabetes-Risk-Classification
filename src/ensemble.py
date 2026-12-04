@@ -2,7 +2,7 @@ from sklearn.ensemble import RandomForestClassifier, VotingClassifier, StackingC
 from sklearn.linear_model import LogisticRegression
 from sklearn.tree import DecisionTreeClassifier
 from sklearn.utils.class_weight import compute_sample_weight
-from xgboost import XGBClassifier
+# from xgboost import XGBClassifier
 from sklearn.metrics import accuracy_score
 
 def name_models(models):
@@ -79,7 +79,6 @@ def make_models():
         ("rf", RandomForestClassifier(n_estimators=100, random_state=42)),
         ("lr", LogisticRegression(random_state=42)),
         ("dt", DecisionTreeClassifier(random_state=42)),
-        ("xgb", XGBClassifier(random_state=42)),
     ]
 
 def base_models(X_train, y_train, X_test):
